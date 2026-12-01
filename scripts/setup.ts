@@ -1,7 +1,7 @@
-import { mkdirSync, existsSync } from "node:fs";
-import { validateArgs } from "utils";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { validateArgs } from "#utils";
 
-const template = `import { readLines } from "utils";
+const template = `import { readLines } from "#utils";
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -33,7 +33,7 @@ function createFile(path: string, content: string = "", force: boolean = false) 
     if (!force && existsSync(path)) {
         console.log(`File ${path} already exists, skipping 🎅`);
     } else {
-        Deno.writeTextFileSync(path, content);
+        writeFileSync(path, content);
         console.log(`${force ? "💪" : ""} Created file ${path} 🤶`);
     }
 }

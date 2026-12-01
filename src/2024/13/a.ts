@@ -1,4 +1,4 @@
-import { readFile } from "utils";
+import { readFile } from "#utils";
 
 const TOKEN_A_VALUE = 3;
 const TOKEN_B_VALUE = 1;

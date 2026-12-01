@@ -1,4 +1,4 @@
-import { validateArgs } from "utils";
+import { validateArgs } from "#utils";
 
 async function importFile() {
     const { year, leftPaddedDay, part, test } = validateArgs();
@@ -15,7 +15,7 @@ async function importFile() {
     } catch (error) {
         console.log(`Error solving part ${part.toUpperCase()} 😿`);
         console.log(error);
-        Deno.exit(0);
+        process.exit(0);
     }
 }
 

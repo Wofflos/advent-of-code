@@ -1,4 +1,4 @@
-import { readLines } from "utils";
+import { readLines } from "#utils";
 
 //top, left, bottom, right
 //north, west, south, east

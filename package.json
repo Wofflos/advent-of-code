@@ -1,0 +1,26 @@
+{
+    "name": "advent-of-code",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.18"
+    },
+    "scripts": {
+        "setup": "node scripts/setup.ts",
+        "solve": "node scripts/solve.ts",
+        "copy": "node scripts/copy.ts",
+        "test": "node scripts/solve.ts --test",
+        "typecheck": "tsc"
+    },
+    "imports": {
+        "#utils": "./utils/utils.ts",
+        "#utils/math": "./utils/math.ts"
+    },
+    "dependencies": {
+        "ts-heapq": "^1.0.6"
+    },
+    "devDependencies": {
+        "@types/node": "^24.19.4",
+        "typescript": "^7.0.2"
+    }
+}

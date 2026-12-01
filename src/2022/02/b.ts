@@ -1,4 +1,4 @@
-import { readLines } from "utils";
+import { readLines } from "#utils";
 
 const points: { [key: string]: number } = {
     A: 1,

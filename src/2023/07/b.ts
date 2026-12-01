@@ -1,15 +1,15 @@
-import { readLines } from "utils";
-import { toNumber } from "utils/math";
+import { readLines } from "#utils";
+import { toNumber } from "#utils/math";
 
-enum Type {
-    HIGH_CARD, //all different
-    ONE_PAIR,
-    TWO_PAIR,
-    THREE, //three same and two different
-    FULL, //three same and two same
-    FOUR, //four same
-    FIVE, //all same
-}
+const Type = {
+    HIGH_CARD: 0, //all different
+    ONE_PAIR: 1,
+    TWO_PAIR: 2,
+    THREE: 3, //three same and two different
+    FULL: 4, //three same and two same
+    FOUR: 5, //four same
+    FIVE: 6, //all same
+};
 
 const cards = ["J", "2", "3", "4", "5", "6", "7", "8", "9", "T", "Q", "K", "A"];
 

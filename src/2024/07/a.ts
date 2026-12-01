@@ -1,5 +1,5 @@
-import { readLines } from "utils";
-import { toNumber } from "utils/math";
+import { readLines } from "#utils";
+import { toNumber } from "#utils/math";
 
 type Equation = {
     result: number;

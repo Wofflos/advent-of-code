@@ -1,5 +1,5 @@
-import { toNumber } from "utils/math";
-import { readLines } from "utils";
+import { toNumber } from "#utils/math";
+import { readLines } from "#utils";
 import { Heapq } from "ts-heapq";
 
 type Point = {

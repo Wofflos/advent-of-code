@@ -1,4 +1,4 @@
-import { readLines } from "utils";
+import { readLines } from "#utils";
 
 type Galaxy = {
     id: number;

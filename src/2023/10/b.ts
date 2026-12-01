@@ -1,5 +1,5 @@
-import { readLines } from "utils";
-import { getPointsInArea } from "utils/math";
+import { readLines } from "#utils";
+import { getPointsInArea } from "#utils/math";
 
 //TODO refactor?????
 const pipes: { [key: string]: Array<Array<number>> } = {

@@ -1,4 +1,4 @@
-import { readLines } from "utils";
+import { readLines } from "#utils";
 
 type Vector2D = {x: number, y: number};
 

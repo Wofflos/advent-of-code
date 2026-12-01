@@ -1,5 +1,5 @@
-import { readLines } from "utils";
-import { findLCM } from "utils/math";
+import { readLines } from "#utils";
+import { findLCM } from "#utils/math";
 
 type Node = {
     id: string;

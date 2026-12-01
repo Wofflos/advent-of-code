@@ -1,5 +1,5 @@
-import { readFile } from "utils";
-import { toNumber } from "utils/math";
+import { readFile } from "#utils";
+import { toNumber } from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const [rangesStr, _] = readFile(import.meta.filename, isTest).split("\n\n");

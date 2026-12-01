@@ -1,5 +1,5 @@
-import { isNotValid, readLines } from "utils";
-import { toNumber } from "utils/math";
+import { isNotValid, readLines } from "#utils";
+import { toNumber } from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const grid = readLines(import.meta.filename, isTest).map((l) => l.split("").map(toNumber));

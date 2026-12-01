@@ -1,11 +1,15 @@
 # 🎄 Advent of Code
 
+Requires Node.js >= 22.18 (runs TypeScript natively, no build step). Install dependencies with `pnpm install`.
+
+> Use `pnpm run <task>`: `pnpm setup` is a built-in pnpm command. With npm, pass flags after `--` (`npm run solve -- --day=1`).
+
 ## Setup
 
 Set up files for a specific day:
 
 ```bash
-deno task setup [--day=DD] [--year=YYYY]
+pnpm run setup [--day=DD] [--year=YYYY]
 ```
 
 -   `--day=DD`: Day of the month (1, 2, 3...).
@@ -19,7 +23,7 @@ This command creates source files (`a.ts` and `b.ts`) and data files (`input.txt
 Copy content from `a.ts` to `b.ts`:
 
 ```bash
-deno task copy [--day=DD] [--year=YYYY]
+pnpm run copy [--day=DD] [--year=YYYY]
 ```
 
 -   `--day`: Day of the month (1, 2, 3...).
@@ -32,7 +36,7 @@ Both parameters are optional. If not provided, the current date will be used.
 To solve a specific day's puzzle:
 
 ```bash
-deno task solve [--day=DD] [--year=YYYY] [--part=a|b] [--test]
+pnpm run solve [--day=DD] [--year=YYYY] [--part=a|b] [--test]
 ```
 
 -   `--day`: Day of the month (1, 2, 3...).
@@ -43,6 +47,12 @@ Parameters are optional. If not provided, the current date will be used and `a.t
 
 Flags:
 
--   `--test`: Use `input-test.txt` as the input data file.
+-   `--test`: Use `input-test.txt` as the input data file (or `pnpm run test`).
+
+## Typecheck
+
+```bash
+pnpm run typecheck
+```
 
 #🎄✨

@@ -1,4 +1,4 @@
-import { readLines } from "utils";
+import { readLines } from "#utils";
 
 const _shapes: { [key: string]: string } = {
     A: "X", // Rock

@@ -1,5 +1,5 @@
-import { getArea, toNumber } from "utils/math";
-import { readLines } from "utils";
+import { getArea, toNumber } from "#utils/math";
+import { readLines } from "#utils";
 
 type Direction = "R" | "D" | "L" | "U";
 type DigPlan = {

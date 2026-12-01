@@ -1,5 +1,5 @@
-import { toNumber } from "utils/math";
-import { readFile } from "utils";
+import { toNumber } from "#utils/math";
+import { readFile } from "#utils";
 
 type Part = {
     x: number;
