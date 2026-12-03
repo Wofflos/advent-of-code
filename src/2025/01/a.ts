@@ -12,9 +12,9 @@ export function solve(isTest: boolean = false) {
         const amount = parseInt(rotation.slice(1), 10);
 
         if (dir === "L") {
-            dial = ((dial - amount) % MAX + MAX) % MAX;
+            dial = (((dial - amount) % MAX) + MAX) % MAX;
         } else if (dir === "R") {
-            dial = ((dial + amount) % MAX + MAX) % MAX;
+            dial = (((dial + amount) % MAX) + MAX) % MAX;
         }
 
         if (dial === 0) {

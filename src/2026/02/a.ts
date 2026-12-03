@@ -17,6 +17,5 @@ export function solve(isTest: boolean = false) {
         lastPos = index;
     }
 
-
     return sum;
 }

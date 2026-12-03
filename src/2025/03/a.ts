@@ -8,7 +8,10 @@ export function solve(isTest: boolean = false) {
     for (const line of lines) {
         let nums = line.split("").map(toNumber);
         let first = nums.slice(0, -1).toSorted().reverse()[0];
-        let second = nums.slice(nums.indexOf(first) + 1).toSorted().reverse()[0];
+        let second = nums
+            .slice(nums.indexOf(first) + 1)
+            .toSorted()
+            .reverse()[0];
         banks.push(toNumber(`${first}${second}`));
     }
 

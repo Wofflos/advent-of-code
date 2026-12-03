@@ -4,7 +4,9 @@ const TOKEN_A_VALUE = 3;
 const TOKEN_B_VALUE = 1;
 
 export function solve(isTest: boolean = false) {
-    const prizes = readFile(import.meta.filename, isTest).replaceAll("\r", "").split("\n\n");
+    const prizes = readFile(import.meta.filename, isTest)
+        .replaceAll("\r", "")
+        .split("\n\n");
 
     let tokens = 0;
 

@@ -28,7 +28,11 @@ export function solve(isTest: boolean = false) {
                 }
             });
 
-        if (gameValues.red <= game.red && gameValues.green <= game.green && gameValues.blue <= game.blue) {
+        if (
+            gameValues.red <= game.red &&
+            gameValues.green <= game.green &&
+            gameValues.blue <= game.blue
+        ) {
             possibleGames.push(parseInt(l[0].split(" ")[1]));
         }
     });

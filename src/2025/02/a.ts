@@ -3,7 +3,7 @@ import { toNumber } from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const ranges = readLines(import.meta.filename, isTest).flatMap((line) =>
-        line.trim().split(",")
+        line.trim().split(","),
     );
 
     let nums = [];

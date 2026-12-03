@@ -36,7 +36,12 @@ function moveBeam(layout: string[][], position: Point, direction: Point, movemen
         y: position.y + direction.y,
     };
 
-    if (newPosition.x < 0 || newPosition.x >= layout.length || newPosition.y < 0 || newPosition.y >= layout[0].length) {
+    if (
+        newPosition.x < 0 ||
+        newPosition.x >= layout.length ||
+        newPosition.y < 0 ||
+        newPosition.y >= layout[0].length
+    ) {
         return [];
     }
 

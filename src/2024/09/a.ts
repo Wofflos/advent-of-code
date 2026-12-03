@@ -41,6 +41,5 @@ function reorder(fileSystem: (number | null)[]): (number | null)[] {
 }
 
 function checksum(fileSystem: number[]): number {
-    return fileSystem.map((val, index) => index * val)
-        .reduce((a, b) => a + b, 0);
+    return fileSystem.map((val, index) => index * val).reduce((a, b) => a + b, 0);
 }

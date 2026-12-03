@@ -17,14 +17,17 @@ export function solve(isTest: boolean = false) {
     for (const nums of grid) {
         let op = nums.pop();
 
-        const result = nums.map(toNumber).reduce((acc, curr) => {
-            if (op === "+") {
-                acc += curr;
-            } else if (op === "*") {
-                acc *= curr;
-            }
-            return acc;
-        }, op === "+" ? 0 : 1);
+        const result = nums.map(toNumber).reduce(
+            (acc, curr) => {
+                if (op === "+") {
+                    acc += curr;
+                } else if (op === "*") {
+                    acc *= curr;
+                }
+                return acc;
+            },
+            op === "+" ? 0 : 1,
+        );
         totals.push(result);
     }
 

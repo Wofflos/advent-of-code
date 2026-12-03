@@ -85,6 +85,8 @@ function getPoint(str: string): Point {
 }
 
 function overlaps(a: Brick, b: Brick) {
-    return Math.max(a.start.x, b.start.x) <= Math.min(a.end.x, b.end.x) &&
-        Math.max(a.start.y, b.start.y) <= Math.min(a.end.y, b.end.y);
+    return (
+        Math.max(a.start.x, b.start.x) <= Math.min(a.end.x, b.end.x) &&
+        Math.max(a.start.y, b.start.y) <= Math.min(a.end.y, b.end.y)
+    );
 }

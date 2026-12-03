@@ -25,7 +25,12 @@ export function solve(isTest: boolean = false) {
                 visited.add([x, y].toString());
                 region.push([x, y]);
 
-                for (const [r, c] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
+                for (const [r, c] of [
+                    [x - 1, y],
+                    [x + 1, y],
+                    [x, y - 1],
+                    [x, y + 1],
+                ]) {
                     if (isNotValid(r, c, grid) || visited.has([r, c].toString())) continue;
 
                     if (grid[r][c] === element) {
@@ -41,7 +46,12 @@ export function solve(isTest: boolean = false) {
         let perimeter = 0;
         for (const [r, c] of region) {
             perimeter += 4;
-            for (const [x, y] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
+            for (const [x, y] of [
+                [r - 1, c],
+                [r + 1, c],
+                [r, c - 1],
+                [r, c + 1],
+            ]) {
                 if (region.some(([ax, ay]) => ax === x && ay === y)) {
                     perimeter--;
                 }

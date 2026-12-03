@@ -22,10 +22,17 @@ export function solve(isTest: boolean = false) {
 
         if (s == 0) continue;
 
-        for (const [row, col] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) {
+        for (const [row, col] of [
+            [r + 1, c],
+            [r - 1, c],
+            [r, c + 1],
+            [r, c - 1],
+        ]) {
             if (
-                row < 0 || col < 0 ||
-                row >= map.length || col >= map[0].length ||
+                row < 0 ||
+                col < 0 ||
+                row >= map.length ||
+                col >= map[0].length ||
                 map[row][col] === "#"
             ) {
                 continue;

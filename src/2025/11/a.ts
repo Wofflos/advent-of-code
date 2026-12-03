@@ -6,7 +6,10 @@ export function solve(isTest: boolean = false) {
 
     for (const line of lines) {
         const [key, values] = line.split(":");
-        map.set(key, values.split(" ").map((v) => v.trim()));
+        map.set(
+            key,
+            values.split(" ").map((v) => v.trim()),
+        );
     }
 
     let out = 0;

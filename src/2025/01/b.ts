@@ -28,7 +28,7 @@ export function solve(isTest: boolean = false) {
             }
         }
 
-        dial = ((dial + amount) % MAX + MAX) % MAX;
+        dial = (((dial + amount) % MAX) + MAX) % MAX;
     }
 
     return zeroCount;

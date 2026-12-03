@@ -4,7 +4,9 @@ const TOKEN_A_VALUE = 3;
 const TOKEN_B_VALUE = 1;
 
 export function solve(isTest: boolean = false) {
-    const prizes = readFile(import.meta.filename, isTest).replaceAll("\r", "").split("\n\n");
+    const prizes = readFile(import.meta.filename, isTest)
+        .replaceAll("\r", "")
+        .split("\n\n");
 
     let tokens = 0;
 
@@ -27,7 +29,6 @@ function getButtonPressCount(
     buttonB: { x: number; y: number },
     prize: { x: number; y: number },
 ) {
-
     for (let i = 0; i <= 100; i++) {
         for (let j = 0; j <= 100; j++) {
             let x = i * buttonA.x + j * buttonB.x;
@@ -39,7 +40,6 @@ function getButtonPressCount(
     }
     return null;
 }
-
 
 function getXYButton(button: string) {
     const [xStr, yStr] = button.split(", ");

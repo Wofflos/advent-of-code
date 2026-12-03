@@ -29,7 +29,9 @@ type Condition = {
 const workflows: Map<string, WorkFlow> = new Map();
 
 export function solve(isTest: boolean = false) {
-    const [wfs, _] = readFile(import.meta.filename, isTest).replaceAll("\r", "").split("\n\n");
+    const [wfs, _] = readFile(import.meta.filename, isTest)
+        .replaceAll("\r", "")
+        .split("\n\n");
 
     for (const wf of wfs.split("\n")) {
         const [id, conditions] = wf.replace("}", "").split("{");

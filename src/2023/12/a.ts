@@ -61,7 +61,10 @@ function getCombinations(springs: string[], damagedGroups: number[]) {
             springs.slice(0, damagedGroups[0]).every((s) => s !== ".") &&
             (damagedGroups[0] === springs.length || springs[damagedGroups[0]] !== "#")
         ) {
-            combinations += getCombinations(springs.slice(damagedGroups[0] + 1), damagedGroups.slice(1));
+            combinations += getCombinations(
+                springs.slice(damagedGroups[0] + 1),
+                damagedGroups.slice(1),
+            );
         }
     }
 

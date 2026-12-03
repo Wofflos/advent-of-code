@@ -32,7 +32,9 @@ export function solve(isTest: boolean = false) {
 
     while (!found && actualNode != null) {
         for (const move of sequence.split("")) {
-            actualNode = (actualNode != null ? actualNode[move as "L" | "R"] ?? null : null) as Node | null;
+            actualNode = (
+                actualNode != null ? (actualNode[move as "L" | "R"] ?? null) : null
+            ) as Node | null;
 
             if (actualNode == null) {
                 break;

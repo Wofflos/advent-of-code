@@ -9,7 +9,7 @@ export function solve(isTest: boolean = false) {
             return 0;
         }
 
-        if (y === (grid.length - 1)) {
+        if (y === grid.length - 1) {
             return 1;
         }
 

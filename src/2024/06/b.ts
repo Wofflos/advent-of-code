@@ -55,7 +55,7 @@ function isLoop(
             break;
         }
 
-        if (map[n_x][n_y] === "#" || ((x + xp) == xo && (y + yp) == yo)) {
+        if (map[n_x][n_y] === "#" || (x + xp == xo && y + yp == yo)) {
             [xp, yp] = [yp, -xp];
         } else {
             [x, y] = [n_x, n_y];

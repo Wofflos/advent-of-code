@@ -2,7 +2,9 @@ import { readFile } from "#utils";
 import { toNumber } from "#utils/math";
 
 export function solve(isTest: boolean = false) {
-    let stones = readFile(import.meta.filename, isTest).split(" ").map(toNumber);
+    let stones = readFile(import.meta.filename, isTest)
+        .split(" ")
+        .map(toNumber);
 
     let blinks = 25;
 

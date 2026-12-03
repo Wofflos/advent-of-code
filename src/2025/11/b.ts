@@ -6,7 +6,13 @@ export function solve(isTest: boolean = false) {
 
     for (const line of lines) {
         const [key, values] = line.split(": ");
-        map.set(key, values.split(" ").map((v) => v.trim()).filter(Boolean));
+        map.set(
+            key,
+            values
+                .split(" ")
+                .map((v) => v.trim())
+                .filter(Boolean),
+        );
     }
 
     let count = memoize(countImpl);
@@ -24,6 +30,8 @@ export function solve(isTest: boolean = false) {
         return out;
     }
 
-    return (count("svr", "dac") * count("dac", "fft") * count("fft", "out")) +
-        (count("svr", "fft") * count("fft", "dac") * count("dac", "out"));
+    return (
+        count("svr", "dac") * count("dac", "fft") * count("fft", "out") +
+        count("svr", "fft") * count("fft", "dac") * count("dac", "out")
+    );
 }

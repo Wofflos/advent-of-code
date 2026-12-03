@@ -29,7 +29,10 @@ export function solve(isTest: boolean = false) {
                 let [bx, by] = ants[j];
                 let [dx, dy] = [ax - bx, ay - by];
 
-                for (const [nx, ny] of [[ax + dx, ay + dy], [bx - dx, by - dy]]) {
+                for (const [nx, ny] of [
+                    [ax + dx, ay + dy],
+                    [bx - dx, by - dy],
+                ]) {
                     if (isNotValid(nx, ny, grid)) continue;
                     antinodes.add([nx, ny].toString());
                 }

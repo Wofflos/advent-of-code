@@ -25,7 +25,12 @@ export function solve(isTest: boolean = false) {
                 visited.add([x, y].toString());
                 region.push([x, y]);
 
-                for (const [r, c] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
+                for (const [r, c] of [
+                    [x - 1, y],
+                    [x + 1, y],
+                    [x, y - 1],
+                    [x, y + 1],
+                ]) {
                     if (isNotValid(r, c, grid) || visited.has([r, c].toString())) continue;
 
                     if (grid[r][c] === element) {
@@ -40,12 +45,12 @@ export function solve(isTest: boolean = false) {
     for (const region of regions) {
         const corners: Array<[number, number]> = [];
         for (const [r, c] of region) {
-            for (
-                const [x, y] of [[r - .5, c - .5], [r + .5, c - .5], [r + .5, c + .5], [
-                    r - .5,
-                    c + .5,
-                ]]
-            ) {
+            for (const [x, y] of [
+                [r - 0.5, c - 0.5],
+                [r + 0.5, c - 0.5],
+                [r + 0.5, c + 0.5],
+                [r - 0.5, c + 0.5],
+            ]) {
                 if (!corners.some(([ax, ay]) => ax === x && ay === y)) {
                     corners.push([x, y]);
                 }
@@ -55,10 +60,10 @@ export function solve(isTest: boolean = false) {
         let sides = 0;
         for (const [cr, cc] of corners) {
             const config = [
-                region.some(([ax, ay]) => ax === cr - .5 && ay === cc - .5),
-                region.some(([ax, ay]) => ax === cr + .5 && ay === cc - .5),
-                region.some(([ax, ay]) => ax === cr + .5 && ay === cc + .5),
-                region.some(([ax, ay]) => ax === cr - .5 && ay === cc + .5),
+                region.some(([ax, ay]) => ax === cr - 0.5 && ay === cc - 0.5),
+                region.some(([ax, ay]) => ax === cr + 0.5 && ay === cc - 0.5),
+                region.some(([ax, ay]) => ax === cr + 0.5 && ay === cc + 0.5),
+                region.some(([ax, ay]) => ax === cr - 0.5 && ay === cc + 0.5),
             ];
 
             let number = config.reduce((a, b) => a + (b ? 1 : 0), 0);

@@ -2,25 +2,28 @@
     "name": "advent-of-code",
     "private": true,
     "type": "module",
-    "engines": {
-        "node": ">=22.18"
+    "imports": {
+        "#utils": "./utils/utils.ts",
+        "#utils/math": "./utils/math.ts"
     },
     "scripts": {
         "setup": "node scripts/setup.ts",
         "solve": "node scripts/solve.ts",
         "copy": "node scripts/copy.ts",
         "test": "node scripts/solve.ts --test",
-        "typecheck": "tsc"
-    },
-    "imports": {
-        "#utils": "./utils/utils.ts",
-        "#utils/math": "./utils/math.ts"
+        "typecheck": "tsc",
+        "fmt": "oxfmt",
+        "fmt:check": "oxfmt --check"
     },
     "dependencies": {
         "ts-heapq": "^1.0.6"
     },
     "devDependencies": {
         "@types/node": "^24.19.4",
+        "oxfmt": "^0.81.0",
         "typescript": "^7.0.2"
+    },
+    "engines": {
+        "node": ">=22.18"
     }
 }

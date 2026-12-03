@@ -15,11 +15,20 @@ type Position = {
 };
 
 export function solve(isTest: boolean = false) {
-    const blocks: string[][] = readLines(import.meta.filename, isTest).map((l) => l.trim().split(""));
+    const blocks: string[][] = readLines(import.meta.filename, isTest).map((l) =>
+        l.trim().split(""),
+    );
     const seen: Set<string> = new Set();
 
     let states: Heapq<Position> = new Heapq<Position>(
-        [{ position: { row: 0, column: 0 }, direction: { row: 0, column: 0 }, steps: 0, heatloss: 0 }],
+        [
+            {
+                position: { row: 0, column: 0 },
+                direction: { row: 0, column: 0 },
+                steps: 0,
+                heatloss: 0,
+            },
+        ],
         (a, b) => a.heatloss < b.heatloss,
     );
     const end: Point = { row: blocks.length - 1, column: blocks[0].length - 1 };
@@ -29,7 +38,11 @@ export function solve(isTest: boolean = false) {
         let state: Position | undefined = states.pop();
         if (!state) break;
 
-        if (state.position.row === end.row && state.position.column === end.column && state.steps >= 4) {
+        if (
+            state.position.row === end.row &&
+            state.position.column === end.column &&
+            state.steps >= 4
+        ) {
             return state.heatloss;
         }
 
@@ -51,16 +64,30 @@ export function solve(isTest: boolean = false) {
             if (sameDirection && state.steps >= 10) continue;
 
             //Skip if less than 4 steps (can't turn)
-            if (!sameDirection && state.steps < 4 && !equals(state.direction, { row: 0, column: 0 })) continue;
+            if (
+                !sameDirection &&
+                state.steps < 4 &&
+                !equals(state.direction, { row: 0, column: 0 })
+            )
+                continue;
 
             // Skip if the direction is the opposite of the current direction
-            if (equals(direction, { row: -state.direction.row, column: -state.direction.column })) continue;
+            if (equals(direction, { row: -state.direction.row, column: -state.direction.column }))
+                continue;
 
             // Next position
-            let next = { row: state.position.row + direction.row, column: state.position.column + direction.column };
+            let next = {
+                row: state.position.row + direction.row,
+                column: state.position.column + direction.column,
+            };
 
             // Next position is within bounds
-            if (next.row >= 0 && next.row < blocks.length && next.column >= 0 && next.column < blocks[0].length) {
+            if (
+                next.row >= 0 &&
+                next.row < blocks.length &&
+                next.column >= 0 &&
+                next.column < blocks[0].length
+            ) {
                 states.push({
                     position: next,
                     direction: direction,

@@ -15,7 +15,10 @@ export function solve(isTest: boolean = false) {
 function getBankJoltage(nums: number[]): number {
     let num = "";
     for (let i = 11; i >= 0; i--) {
-        let n = nums.slice(0, !i ? undefined : -i).toSorted().pop() as number;
+        let n = nums
+            .slice(0, !i ? undefined : -i)
+            .toSorted()
+            .pop() as number;
         nums = nums.slice(nums.indexOf(n) + 1);
         num += n;
     }

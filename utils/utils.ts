@@ -85,17 +85,17 @@ export function isNotValid(row: number, col: number, grid: (string | number)[][]
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function memoize<T extends (...args: any[]) => any>(fn: T): T {
-  const cache = new Map<string, ReturnType<T>>();
-  
-  return ((...args: Parameters<T>): ReturnType<T> => {
-    const key = JSON.stringify(args);
-    
-    if (cache.has(key)) {
-      return cache.get(key)!;
-    }
-    
-    const result = fn(...args);
-    cache.set(key, result);
-    return result;
-  }) as T;
+    const cache = new Map<string, ReturnType<T>>();
+
+    return ((...args: Parameters<T>): ReturnType<T> => {
+        const key = JSON.stringify(args);
+
+        if (cache.has(key)) {
+            return cache.get(key)!;
+        }
+
+        const result = fn(...args);
+        cache.set(key, result);
+        return result;
+    }) as T;
 }

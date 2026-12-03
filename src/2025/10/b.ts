@@ -29,19 +29,21 @@ function solve2(input: string): number {
 }
 
 function parseMachineFromLine(line: string): Machine {
-    const indicatorLights = line
-        .match(/\[([.#]+)\]/)?.[1]
-        ?.split("")
-        .map((item) => item === "#") ?? [];
+    const indicatorLights =
+        line
+            .match(/\[([.#]+)\]/)?.[1]
+            ?.split("")
+            .map((item) => item === "#") ?? [];
     const buttonWiring = line
         .matchAll(/\(([0-9,]+)\)/g)
         .map((item) => item[1] ?? "")
         .map((item) => item.split(",").map((element) => parseInt(element, 10)))
         .toArray();
-    const joltageRequirements = line
-        .match(/\{([0-9,]+)\}/)?.[1]
-        ?.split(",")
-        .map((item) => parseInt(item, 10)) ?? [];
+    const joltageRequirements =
+        line
+            .match(/\{([0-9,]+)\}/)?.[1]
+            ?.split(",")
+            .map((item) => parseInt(item, 10)) ?? [];
 
     return {
         indicatorLights,
@@ -226,11 +228,14 @@ function solveRestrictedSystem(
     const columnToPivotRow = new Map<number, number>();
 
     for (
-        let columnIndex = 0; columnIndex < numberOfColumns && pivotRow < numberOfRows; columnIndex++
+        let columnIndex = 0;
+        columnIndex < numberOfColumns && pivotRow < numberOfRows;
+        columnIndex++
     ) {
         let rowSelection = pivotRow;
         while (
-            rowSelection < numberOfRows && Math.abs(matrixCopy[rowSelection]![columnIndex]!) < 1e-9
+            rowSelection < numberOfRows &&
+            Math.abs(matrixCopy[rowSelection]![columnIndex]!) < 1e-9
         ) {
             rowSelection++;
         }

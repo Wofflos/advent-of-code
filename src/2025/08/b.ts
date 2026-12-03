@@ -8,15 +8,14 @@ type Vector3D = {
 };
 
 export function solve(isTest: boolean = false) {
-    const boxes: Array<Vector3D> = readLines(import.meta.filename, isTest)
-        .map((l) => {
-            const [x, y, z] = l.split(",").map(toNumber);
-            return {
-                x,
-                y,
-                z,
-            };
-        });
+    const boxes: Array<Vector3D> = readLines(import.meta.filename, isTest).map((l) => {
+        const [x, y, z] = l.split(",").map(toNumber);
+        return {
+            x,
+            y,
+            z,
+        };
+    });
 
     const distances = [];
     for (let i = 0; i < boxes.length; i++) {

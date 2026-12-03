@@ -30,9 +30,11 @@ export function solve(isTest: boolean = false) {
             player2 = player1;
             score += 3;
         } else if (result === "X") {
-            player2 = shapes.indexOf(player1) === 2 ? shapes[0] : shapes[shapes.indexOf(player1) + 1];
+            player2 =
+                shapes.indexOf(player1) === 2 ? shapes[0] : shapes[shapes.indexOf(player1) + 1];
         } else if (result === "Z") {
-            player2 = shapes.indexOf(player1) === 0 ? shapes[2] : shapes[shapes.indexOf(player1) - 1];
+            player2 =
+                shapes.indexOf(player1) === 0 ? shapes[2] : shapes[shapes.indexOf(player1) - 1];
             score += 6;
         }
 

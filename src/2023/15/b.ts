@@ -39,7 +39,9 @@ export function solve(isTest: boolean = false) {
     }
 
     return boxes
-        .map((box, indexBox) => box.lenses.map((l, index) => (indexBox + 1) * l.focalLength * (index + 1)))
+        .map((box, indexBox) =>
+            box.lenses.map((l, index) => (indexBox + 1) * l.focalLength * (index + 1)),
+        )
         .flat()
         .reduce((a, b) => a + b, 0);
 }

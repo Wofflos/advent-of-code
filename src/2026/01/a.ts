@@ -10,6 +10,9 @@ export function solve(isTest: boolean = false) {
         map.has(num) ? map.set(num, map.get(num)! + 1) : map.set(num, 1);
     }
 
-    const ordered = map.entries().toArray().toSorted((a, b) => b[1] - a[1]);
+    const ordered = map
+        .entries()
+        .toArray()
+        .toSorted((a, b) => b[1] - a[1]);
     return ordered[0][0] * ordered[1][0] * ordered[2][0];
 }

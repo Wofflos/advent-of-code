@@ -41,11 +41,7 @@ export function solve(isTest: boolean = false) {
     for (const line of lines) {
         const [m, d] = line.split(" -> ");
 
-        let module: Module = getOrCreateModule(
-            modules,
-            m.replace("%", "").replace("&", ""),
-            null,
-        );
+        let module: Module = getOrCreateModule(modules, m.replace("%", "").replace("&", ""), null);
         //flip-flop
         if (m.startsWith("%")) {
             module.type = "%";
@@ -56,17 +52,16 @@ export function solve(isTest: boolean = false) {
         }
 
         for (const destination of d.split(", ")) {
-            module.destinations.push(
-                getOrCreateModule(modules, destination, null),
-            );
+            module.destinations.push(getOrCreateModule(modules, destination, null));
         }
     }
 
     for (const module of modules.values()) {
         if (module.type !== "&") continue;
-        modules.values().filter((m) =>
-            m.destinations.some((d) => d.id === module.id)
-        ).forEach((m) => module.memory.set(m.id, false));
+        modules
+            .values()
+            .filter((m) => m.destinations.some((d) => d.id === module.id))
+            .forEach((m) => module.memory.set(m.id, false));
     }
 
     let high = 0;
@@ -132,11 +127,7 @@ export function solve(isTest: boolean = false) {
     return high * low;
 }
 
-function getOrCreateModule(
-    map: Map<string, Module>,
-    id: string,
-    type: string | null,
-): Module {
+function getOrCreateModule(map: Map<string, Module>, id: string, type: string | null): Module {
     if (!map.has(id)) {
         let module: Module = {
             id,

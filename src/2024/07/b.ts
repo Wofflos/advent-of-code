@@ -33,11 +33,11 @@ function isEquationCorrect(equation: Equation): boolean {
     while (true) {
         let calc = equation.operands[0];
         let operators = cycle.toString(3).split("");
-        while (operators.length < (equation.operands.length - 1)) {
+        while (operators.length < equation.operands.length - 1) {
             operators.unshift("0");
         }
 
-        if (operators.length > (equation.operands.length - 1)) {
+        if (operators.length > equation.operands.length - 1) {
             break;
         }
 

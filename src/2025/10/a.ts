@@ -10,7 +10,9 @@ export function solve(isTest: boolean = false) {
     const machines = readLines(import.meta.filename, isTest).map((l) => {
         const components = l.split(" ");
 
-        const target = components.shift()!.replace("[", "")
+        const target = components
+            .shift()!
+            .replace("[", "")
             .replace("]", "")
             .split("")
             .map((n) => {
@@ -19,16 +21,24 @@ export function solve(isTest: boolean = false) {
                 } else {
                     return "1";
                 }
-            }).reverse().reduce((a, b) => a + b, "");
+            })
+            .reverse()
+            .reduce((a, b) => a + b, "");
 
-        const joltage = components.pop()!.replace("{", "").replace("}", "")
+        const joltage = components
+            .pop()!
+            .replace("{", "")
+            .replace("}", "")
             .split(",")
             .map(toNumber);
 
         const buttons = components.map((b) => {
             let num = new Array<number>(target.length).fill(0);
-            b.replace("(", "").replace(")", "").split(",")
-                .map(toNumber).forEach((v) => {
+            b.replace("(", "")
+                .replace(")", "")
+                .split(",")
+                .map(toNumber)
+                .forEach((v) => {
                     num[v] = 1;
                 });
             return parseInt(num.reverse().join(""), 2);

@@ -6,14 +6,21 @@ const directions = {
     "<": [-1, 0],
     ">": [1, 0],
     "^": [0, -1],
-    "v": [0, 1],
+    v: [0, 1],
 };
 
 export function solve(isTest: boolean = false) {
     let [map, seq] = readFile(import.meta.filename, isTest).split("\n\n");
-    map = map.replaceAll("#", "##").replaceAll("O", "[]").replaceAll(".", "..").replaceAll("@", "@.");
+    map = map
+        .replaceAll("#", "##")
+        .replaceAll("O", "[]")
+        .replaceAll(".", "..")
+        .replaceAll("@", "@.");
 
-    const grid = map.trim().split("\n").map((line) => line.split(""));
+    const grid = map
+        .trim()
+        .split("\n")
+        .map((line) => line.split(""));
 
     let start: Vector | null = null;
     for (let y = 0; y < grid.length; y++) {
@@ -25,7 +32,10 @@ export function solve(isTest: boolean = false) {
     }
     if (!start) return;
 
-    const sequence = seq.trim().split("\n").flatMap((s) => s.split(""));
+    const sequence = seq
+        .trim()
+        .split("\n")
+        .flatMap((s) => s.split(""));
 
     const pos = { ...start };
     for (const mv of sequence) {
@@ -44,15 +54,14 @@ export function solve(isTest: boolean = false) {
         grid[pos.y][pos.x] = "@";
     }
 
-
     type Box = {
         left: Vector;
         right: Vector;
-    }
+    };
 
     function canMoveDirection(pos: Vector, dir: Vector): Vector | null {
         const newPos = { ...pos };
-        const boxes:Box[] = [];
+        const boxes: Box[] = [];
         while (true) {
             newPos.x += dir.x;
             newPos.y += dir.y;
@@ -66,23 +75,22 @@ export function solve(isTest: boolean = false) {
             }
 
             if (cell === "[" || cell === "]") {
-                    if(cell === "["){
-                        const box:Box = {
-                            left: { x: newPos.x, y: newPos.y },
-                            right: { x: newPos.x + 1, y: newPos.y },
-                        };
-                        boxes.push(box);
-                    }else {
-                        const box: Box = {
-                            left: { x: newPos.x - 1, y: newPos.y },
-                            right: { x: newPos.x, y: newPos.y },
-                        };
-                        boxes.push(box);
-                        }
+                if (cell === "[") {
+                    const box: Box = {
+                        left: { x: newPos.x, y: newPos.y },
+                        right: { x: newPos.x + 1, y: newPos.y },
+                    };
+                    boxes.push(box);
+                } else {
+                    const box: Box = {
+                        left: { x: newPos.x - 1, y: newPos.y },
+                        right: { x: newPos.x, y: newPos.y },
+                    };
+                    boxes.push(box);
+                }
 
-                        continue;
-                    }
-            
+                continue;
+            }
 
             if (cell === ".") {
                 return newPos;
@@ -93,8 +101,7 @@ export function solve(isTest: boolean = false) {
     }
 
     function isInside(pos: Vector): boolean {
-        return pos.y >= 0 && pos.y < grid.length &&
-            pos.x >= 0 && pos.x < grid[0].length;
+        return pos.y >= 0 && pos.y < grid.length && pos.x >= 0 && pos.x < grid[0].length;
     }
 
     let sum = 0;

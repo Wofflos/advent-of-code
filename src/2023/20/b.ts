@@ -22,11 +22,7 @@ export function solve(isTest: boolean = false) {
     for (const line of lines) {
         const [m, d] = line.split(" -> ");
 
-        let module: Module = getOrCreateModule(
-            modules,
-            m.replace("%", "").replace("&", ""),
-            null,
-        );
+        let module: Module = getOrCreateModule(modules, m.replace("%", "").replace("&", ""), null);
         //flip-flop
         if (m.startsWith("%")) {
             module.type = "%";
@@ -37,32 +33,30 @@ export function solve(isTest: boolean = false) {
         }
 
         for (const destination of d.split(", ")) {
-            module.destinations.push(
-                getOrCreateModule(modules, destination, null),
-            );
+            module.destinations.push(getOrCreateModule(modules, destination, null));
         }
     }
 
     for (const module of modules.values()) {
         if (module.type !== "&") continue;
-        modules.values().filter((m) =>
-            m.destinations.some((d) => d.id === module.id)
-        ).forEach((m) => module.memory.set(m.id, false));
+        modules
+            .values()
+            .filter((m) => m.destinations.some((d) => d.id === module.id))
+            .forEach((m) => module.memory.set(m.id, false));
     }
 
     const output = "rx";
-    const sender = modules.values().find((m) =>
-        m.destinations.some((d) => d.id === output)
-    )?.id;
+    const sender = modules.values().find((m) => m.destinations.some((d) => d.id === output))?.id;
 
     if (!sender) {
         return 0;
     }
 
     const senders: Map<string, number> = new Map(
-        modules.values().filter((m) =>
-            m.destinations.some((d) => d.id === sender)
-        ).map((m) => [m.id, 0]),
+        modules
+            .values()
+            .filter((m) => m.destinations.some((d) => d.id === sender))
+            .map((m) => [m.id, 0]),
     );
 
     const queue: Pulse[] = [];
@@ -125,11 +119,7 @@ export function solve(isTest: boolean = false) {
     }
 }
 
-function getOrCreateModule(
-    map: Map<string, Module>,
-    id: string,
-    type: string | null,
-): Module {
+function getOrCreateModule(map: Map<string, Module>, id: string, type: string | null): Module {
     if (!map.has(id)) {
         let module: Module = {
             id,

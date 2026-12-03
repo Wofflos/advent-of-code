@@ -38,7 +38,7 @@ export function solve(isTest: boolean = false) {
     let b = i - c - a;
 
     // HyperNeutrino quadratic solution
-    const calc = (val: number) => a * (val ** 2) + (b * val) + c;
+    const calc = (val: number) => a * val ** 2 + b * val + c;
 
     return calc(Math.floor(steps / (2 * map.length)));
 }
@@ -67,7 +67,12 @@ function fill(x: number, y: number, steps: number, map: string[][]) {
 
         if (s == 0) continue;
 
-        for (const [row, col] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) {
+        for (const [row, col] of [
+            [r + 1, c],
+            [r - 1, c],
+            [r, c + 1],
+            [r, c - 1],
+        ]) {
             if (getValue(row, col) === "#") continue;
 
             const rc = [row, col].toString();

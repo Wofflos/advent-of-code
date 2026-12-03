@@ -16,7 +16,10 @@ export function solve(isTest: boolean = false) {
     let maxEnergized = 0;
 
     for (let y = 0; y < layout[0].length; y++) {
-        const energizedTiles = getEnergizedTiles(layout, { position: { x: 0, y }, direction: { x: 1, y: 0 } });
+        const energizedTiles = getEnergizedTiles(layout, {
+            position: { x: 0, y },
+            direction: { x: 1, y: 0 },
+        });
         if (energizedTiles > maxEnergized) {
             maxEnergized = energizedTiles;
         }
@@ -33,7 +36,10 @@ export function solve(isTest: boolean = false) {
     }
 
     for (let x = 0; x < layout.length; x++) {
-        const energizedTiles = getEnergizedTiles(layout, { position: { x, y: 0 }, direction: { x: 0, y: 1 } });
+        const energizedTiles = getEnergizedTiles(layout, {
+            position: { x, y: 0 },
+            direction: { x: 0, y: 1 },
+        });
         if (energizedTiles > maxEnergized) {
             maxEnergized = energizedTiles;
         }
@@ -76,7 +82,12 @@ function moveBeam(layout: string[][], position: Point, direction: Point, movemen
         y: position.y + direction.y,
     };
 
-    if (newPosition.x < 0 || newPosition.x >= layout.length || newPosition.y < 0 || newPosition.y >= layout[0].length) {
+    if (
+        newPosition.x < 0 ||
+        newPosition.x >= layout.length ||
+        newPosition.y < 0 ||
+        newPosition.y >= layout[0].length
+    ) {
         return [];
     }
 

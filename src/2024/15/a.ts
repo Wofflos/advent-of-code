@@ -6,12 +6,15 @@ const directions = {
     "<": [-1, 0],
     ">": [1, 0],
     "^": [0, -1],
-    "v": [0, 1],
+    v: [0, 1],
 };
 
 export function solve(isTest: boolean = false) {
     const [map, seq] = readFile(import.meta.filename, isTest).split("\n\n");
-    const grid = map.trim().split("\n").map((line) => line.split(""));
+    const grid = map
+        .trim()
+        .split("\n")
+        .map((line) => line.split(""));
 
     let start: Vector | null = null;
     for (let y = 0; y < grid.length; y++) {
@@ -23,7 +26,10 @@ export function solve(isTest: boolean = false) {
     }
     if (!start) return;
 
-    const sequence = seq.trim().split("\n").flatMap((s) => s.split(""));
+    const sequence = seq
+        .trim()
+        .split("\n")
+        .flatMap((s) => s.split(""));
 
     const pos = { ...start };
     for (const mv of sequence) {
@@ -68,8 +74,7 @@ export function solve(isTest: boolean = false) {
     }
 
     function isInside(pos: Vector): boolean {
-        return pos.y >= 0 && pos.y < grid.length &&
-            pos.x >= 0 && pos.x < grid[0].length;
+        return pos.y >= 0 && pos.y < grid.length && pos.x >= 0 && pos.x < grid[0].length;
     }
 
     let sum = 0;

@@ -1,16 +1,16 @@
 import { readLines } from "#utils";
 
-type Vector2D = {x: number, y: number};
+type Vector2D = { x: number; y: number };
 
 type Robot = {
     initialPosition: Vector2D;
     position: Vector2D;
     velocity: Vector2D;
-}
+};
 
-const WIDTH=101;
-const HEIGHT=103;
-const SECONDS=100;
+const WIDTH = 101;
+const HEIGHT = 103;
+const SECONDS = 100;
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -23,8 +23,8 @@ export function solve(isTest: boolean = false) {
         const velocity = parseVector2D(vel.split("=")[1]);
         robots.push({
             initialPosition,
-            position: {...initialPosition},
-            velocity
+            position: { ...initialPosition },
+            velocity,
         });
     }
     const middleWidth = Math.floor(WIDTH / 2);
@@ -35,7 +35,7 @@ export function solve(isTest: boolean = false) {
         for (let second = 0; second < SECONDS; second++) {
             robot.position.x += robot.velocity.x;
             robot.position.y += robot.velocity.y;
-            
+
             robot.position.x = ((robot.position.x % WIDTH) + WIDTH) % WIDTH;
             robot.position.y = ((robot.position.y % HEIGHT) + HEIGHT) % HEIGHT;
         }
@@ -58,11 +58,10 @@ export function solve(isTest: boolean = false) {
     return cuadrantCounts.reduce((a, b) => a * b, 1);
 }
 
-
 /**
  * @param input String in the format "x,y"
  */
 function parseVector2D(input: string): Vector2D {
     const [x, y] = input.split(",").map(Number);
-    return {x, y};
+    return { x, y };
 }

@@ -56,8 +56,8 @@ function reorder(fileSystem: (number | null)[]): (number | null)[] {
                 break;
             }
 
-            fileSystem.splice(ridx, rsize, ...(new Array(rsize).fill(null)));
-            fileSystem.splice(fidx, rsize, ...(new Array(rsize).fill(rval)));
+            fileSystem.splice(ridx, rsize, ...new Array(rsize).fill(null));
+            fileSystem.splice(fidx, rsize, ...new Array(rsize).fill(rval));
 
             break;
         }
@@ -67,6 +67,7 @@ function reorder(fileSystem: (number | null)[]): (number | null)[] {
 }
 
 function checksum(fileSystem: (number | null)[]): number {
-    return fileSystem.map((val, index) => val !== null ? (index * val) : 0)
+    return fileSystem
+        .map((val, index) => (val !== null ? index * val : 0))
         .reduce((a, b) => a + b, 0);
 }

@@ -4,8 +4,7 @@ import { toNumber } from "#utils/math";
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
     const operators = lines[lines.length - 1];
-    const spacing = new Array(operators.split(" ")
-    .filter(Boolean).length).fill(0);
+    const spacing = new Array(operators.split(" ").filter(Boolean).length).fill(0);
 
     for (let i = 0, y = -1; i < operators.length; i++) {
         if (operators[i] !== " ") {
@@ -45,9 +44,11 @@ export function solve(isTest: boolean = false) {
                 continue;
             }
 
-            val.split("").reverse().forEach((l, i) => {
-                ar.splice(i, 1, (ar[i] ?? "") + l.trim());
-            });
+            val.split("")
+                .reverse()
+                .forEach((l, i) => {
+                    ar.splice(i, 1, (ar[i] ?? "") + l.trim());
+                });
         }
         grid.push(ar);
     }
@@ -57,14 +58,17 @@ export function solve(isTest: boolean = false) {
     for (const nums of grid) {
         let op = nums.pop();
 
-        const result = nums.map(toNumber).reduce((acc, curr) => {
-            if (op === "+") {
-                acc += curr;
-            } else if (op === "*") {
-                acc *= curr;
-            }
-            return acc;
-        }, op === "+" ? 0 : 1);
+        const result = nums.map(toNumber).reduce(
+            (acc, curr) => {
+                if (op === "+") {
+                    acc += curr;
+                } else if (op === "*") {
+                    acc *= curr;
+                }
+                return acc;
+            },
+            op === "+" ? 0 : 1,
+        );
         totals.push(result);
     }
 

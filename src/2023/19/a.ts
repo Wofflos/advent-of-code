@@ -21,7 +21,9 @@ type Condition = {
 };
 
 export function solve(isTest: boolean = false) {
-    const [wfs, partsStr] = readFile(import.meta.filename, isTest).replaceAll("\r", "").split("\n\n");
+    const [wfs, partsStr] = readFile(import.meta.filename, isTest)
+        .replaceAll("\r", "")
+        .split("\n\n");
     const parts: Part[] = [];
     const workflows: Map<string, WorkFlow> = new Map();
 

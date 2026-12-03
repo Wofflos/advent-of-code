@@ -32,7 +32,12 @@ function trail(x: number, y: number, grid: number[][]): number {
         }
         let nextNum = num + 1;
 
-        for (const [row, col] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
+        for (const [row, col] of [
+            [r - 1, c],
+            [r + 1, c],
+            [r, c - 1],
+            [r, c + 1],
+        ]) {
             if (isNotValid(row, col, grid)) continue;
 
             let score = grid[row][col];

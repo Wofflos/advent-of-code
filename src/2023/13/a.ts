@@ -50,7 +50,9 @@ function compareVerticalPatterns(pattern1: string[][], pattern2: string[][]) {
 
 function findHorizontalReflection(pattern: string[][]) {
     for (let row = 0; row < pattern.length; row++) {
-        if (compareHorizonaltaPattern(pattern.slice(0, row + 1).reverse(), pattern.slice(row + 1))) {
+        if (
+            compareHorizonaltaPattern(pattern.slice(0, row + 1).reverse(), pattern.slice(row + 1))
+        ) {
             return row + 1;
         }
     }
