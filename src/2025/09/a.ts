@@ -1,14 +1,11 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-type Vector = {
-    x: number;
-    y: number;
-};
+type Vector = {x: number; y: number};
 
 export function solve(isTest: boolean = false) {
     const points = readLines(import.meta.filename, isTest).map((l) => {
         const [x, y] = l.split(",").map(Number);
-        return { x, y };
+        return {x, y};
     });
 
     let maxArea = 0;

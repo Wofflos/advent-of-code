@@ -1,5 +1,5 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const [sd, st, lt] = readLines(import.meta.filename, isTest);
@@ -18,7 +18,10 @@ export function solve(isTest: boolean = false) {
 }
 
 function extendSeed(seed: string, step: number): string {
-    let section = seed.slice(step - 1, step - 1 + step)
-        .split('').reverse().join('');
+    let section = seed
+        .slice(step - 1, step - 1 + step)
+        .split("")
+        .reverse()
+        .join("");
     return seed + section;
 }

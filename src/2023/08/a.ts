@@ -1,20 +1,16 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-type Node = {
-    id: string;
-    L?: Node | null;
-    R?: Node | null;
-};
+type Node = {id: string; L?: Node | null; R?: Node | null};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
     const sequence = lines[0];
 
-    let nodesAux: { [key: string]: Node } = {};
+    let nodesAux: {[key: string]: Node} = {};
 
     lines.splice(2).forEach((line) => {
         const regex = /^(?<id>\w+) = \((?<left>\w+), (?<rigth>\w+)\)$/;
-        const { id, left, rigth } = regex.exec(line)?.groups ?? {};
+        const {id, left, rigth} = regex.exec(line)?.groups ?? {};
         const node = getOrCreateNode(id, nodesAux);
 
         if (left != id && node.L == null) {
@@ -52,11 +48,11 @@ export function solve(isTest: boolean = false) {
     return steps;
 }
 
-function getOrCreateNode(id: string, nodesAux: { [key: string]: Node }): Node {
+function getOrCreateNode(id: string, nodesAux: {[key: string]: Node}): Node {
     if (nodesAux[id]) {
         return nodesAux[id];
     } else {
-        const node = { id };
+        const node = {id};
         nodesAux[id] = node;
         return node;
     }

@@ -1,8 +1,8 @@
-import { readLines } from "#utils";
-import { getPointsInArea } from "#utils/math";
+import {readLines} from "#utils";
+import {getPointsInArea} from "#utils/math";
 
 //TODO refactor?????
-const pipes: { [key: string]: Array<Array<number>> } = {
+const pipes: {[key: string]: Array<Array<number>>} = {
     "|": [
         [-1, 0],
         [1, 0],

@@ -1,19 +1,12 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-const _shapes: { [key: string]: string } = {
+const _shapes: {[key: string]: string} = {
     A: "X", // Rock
     B: "Y", // Paper
     C: "Z", // Scissors
 };
 
-const points: { [key: string]: number } = {
-    A: 1,
-    B: 2,
-    C: 3,
-    X: 1,
-    Y: 2,
-    Z: 3,
-};
+const points: {[key: string]: number} = {A: 1, B: 2, C: 3, X: 1, Y: 2, Z: 3};
 
 // A beats C, C beats B, B beats A
 // 1 beats 3, 3 beats 2, 2 beats 1

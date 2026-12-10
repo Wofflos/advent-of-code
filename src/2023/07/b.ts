@@ -1,5 +1,5 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
 const Type = {
     HIGH_CARD: 0, //all different

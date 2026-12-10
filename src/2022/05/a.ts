@@ -1,4 +1,4 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const input = readFile(import.meta.filename, isTest);
@@ -20,7 +20,7 @@ export function solve(isTest: boolean = false) {
     const regex = new RegExp(`move (?<move>[0-9]*) from (?<from>[0-9]*) to (?<to>[0-9]*)`, "g");
 
     for (const moveLine of moves.matchAll(regex)) {
-        const { move, from, to } = moveLine.groups ?? {};
+        const {move, from, to} = moveLine.groups ?? {};
         const crate = crates[parseInt(from) - 1];
         for (let i = 0; i < parseInt(move); i++) {
             let letter = crate.pop() ?? "";

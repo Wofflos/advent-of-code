@@ -1,10 +1,7 @@
-import { toNumber } from "#utils/math";
-import { readLines } from "#utils";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type SpringGroup = {
-    springs: string[];
-    damagedGroups: number[];
-};
+type SpringGroup = {springs: string[]; damagedGroups: number[]};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -23,10 +20,7 @@ export function solve(isTest: boolean = false) {
             }
         }
 
-        return {
-            springs: sp,
-            damagedGroups: damagedGroups.split(",").map((size) => toNumber(size)),
-        };
+        return {springs: sp, damagedGroups: damagedGroups.split(",").map((size) => toNumber(size))};
     });
 
     let combinations = 0;

@@ -1,4 +1,4 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 export function solve(isTest: boolean = false) {
     console.log("Solving 01-2022 Part a ╰(*°▽°*)╯ 🎄");

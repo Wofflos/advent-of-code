@@ -1,20 +1,14 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Equation = {
-    result: number;
-    operands: number[];
-};
+type Equation = {result: number; operands: number[]};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
 
     const equations: Equation[] = lines.map((l) => {
         const [result, nums] = l.split(":");
-        return {
-            result: toNumber(result),
-            operands: nums.trim().split(" ").map(toNumber),
-        };
+        return {result: toNumber(result), operands: nums.trim().split(" ").map(toNumber)};
     });
 
     let result = 0;

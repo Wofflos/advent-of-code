@@ -1,5 +1,5 @@
-import { readLines } from "#utils";
-import { findLCM } from "#utils/math";
+import {readLines} from "#utils";
+import {findLCM} from "#utils/math";
 
 type Module = {
     id: string;
@@ -9,11 +9,7 @@ type Module = {
     memory: Map<string, boolean>;
 };
 
-type Pulse = {
-    sender: string;
-    target: string;
-    value: boolean;
-};
+type Pulse = {sender: string; target: string; value: boolean};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -64,7 +60,7 @@ export function solve(isTest: boolean = false) {
     let loop = 1;
     while (true) {
         modules.get("broadcaster")?.destinations.forEach((d) => {
-            queue.push({ sender: "broadcaster", target: d.id, value: false });
+            queue.push({sender: "broadcaster", target: d.id, value: false});
         });
 
         while (queue.length) {
@@ -101,11 +97,7 @@ export function solve(isTest: boolean = false) {
 
             if (pulseValue !== null) {
                 module.destinations.forEach((d) => {
-                    queue.push({
-                        sender: module.id,
-                        target: d.id,
-                        value: pulseValue,
-                    });
+                    queue.push({sender: module.id, target: d.id, value: pulseValue});
                 });
             }
 
@@ -121,13 +113,7 @@ export function solve(isTest: boolean = false) {
 
 function getOrCreateModule(map: Map<string, Module>, id: string, type: string | null): Module {
     if (!map.has(id)) {
-        let module: Module = {
-            id,
-            type,
-            pulse: false,
-            destinations: [],
-            memory: new Map(),
-        };
+        let module: Module = {id, type, pulse: false, destinations: [], memory: new Map()};
 
         map.set(id, module);
     }

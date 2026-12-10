@@ -1,12 +1,12 @@
-import { readFile } from "#utils";
-import { toNumber } from "#utils/math";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const [rangesStr, _] = readFile(import.meta.filename, isTest).split("\n\n");
 
     let ranges = rangesStr.split("\n").map((line) => {
         const [min, max] = line.split("-").map(toNumber);
-        return { min, max };
+        return {min, max};
     });
 
     ranges.sort((a, b) => a.min - b.min);

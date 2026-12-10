@@ -1,4 +1,4 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
 const TOKEN_A_VALUE = 3;
 const TOKEN_B_VALUE = 1;
@@ -25,9 +25,9 @@ export function solve(isTest: boolean = false) {
 }
 
 function getButtonPressCount(
-    buttonA: { x: number; y: number },
-    buttonB: { x: number; y: number },
-    prize: { x: number; y: number },
+    buttonA: {x: number; y: number},
+    buttonB: {x: number; y: number},
+    prize: {x: number; y: number},
 ) {
     const d = buttonA.x * buttonB.y - buttonA.y * buttonB.x;
     if (d === 0) return null;
@@ -36,7 +36,7 @@ function getButtonPressCount(
     const countB = (buttonA.x * prize.y - buttonA.y * prize.x) / d;
 
     if (countA >= 0 && countB >= 0 && Number.isInteger(countA) && Number.isInteger(countB)) {
-        return { countA, countB };
+        return {countA, countB};
     }
 
     return null;
@@ -46,12 +46,12 @@ function getXYButton(button: string) {
     const [xStr, yStr] = button.split(", ");
     const x = parseInt(xStr.split("+")[1]);
     const y = parseInt(yStr.split("+")[1]);
-    return { x, y };
+    return {x, y};
 }
 
 function getXYPrize(prize: string) {
     const [xStr, yStr] = prize.split(", ");
     const x = parseInt(xStr.split("=")[1]) + 10_000_000_000_000;
     const y = parseInt(yStr.split("=")[1]) + 10_000_000_000_000;
-    return { x, y };
+    return {x, y};
 }

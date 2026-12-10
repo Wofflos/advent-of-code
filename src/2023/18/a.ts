@@ -1,12 +1,8 @@
-import { getArea, toNumber } from "#utils/math";
-import { readLines } from "#utils";
+import {readLines} from "#utils";
+import {getArea, toNumber} from "#utils/math";
 
 type Direction = "R" | "D" | "L" | "U";
-type DigPlan = {
-    direction: number[];
-    color: string;
-    count: number;
-};
+type DigPlan = {direction: number[]; color: string; count: number};
 
 export function solve(isTest: boolean = false) {
     const loop: Array<Array<number>> = [[0, 0]];

@@ -1,5 +1,5 @@
-import { readFile } from "#utils";
-import { toNumber } from "#utils/math";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     let stones = readFile(import.meta.filename, isTest)

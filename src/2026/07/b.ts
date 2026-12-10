@@ -1,26 +1,15 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Point = {
-    id: string;
-    x?: number;
-    y?: number;
-    positions: Position[];
-};
+type Point = {id: string; x?: number; y?: number; positions: Position[]};
 
-type Position = {
-    xFrom?: number;
-    yFrom?: number;
-    from?: Point;
-    betweenA?: Point;
-    betweenB?: Point;
-};
+type Position = {xFrom?: number; yFrom?: number; from?: Point; betweenA?: Point; betweenB?: Point};
 
-type Row = { coef: Map<Point, number>; rhs: [number, number] };
+type Row = {coef: Map<Point, number>; rhs: [number, number]};
 
 export function solve(isTest: boolean = false) {
     const points: Map<string, Point> = new Map();
-    readLines(import.meta.filename, isTest).forEach(line => parsePoint(line, points));
+    readLines(import.meta.filename, isTest).forEach((line) => parsePoint(line, points));
 
     const target = points.get("X")!;
     calculateCoordinates(points);
@@ -31,7 +20,7 @@ function calculateCoordinates(points: Map<string, Point>) {
     const pivots = new Map<Point, Row>();
 
     const addEquation = (coef: Map<Point, number>, rhs: [number, number]) => {
-        const row: Row = { coef, rhs };
+        const row: Row = {coef, rhs};
 
         for (const p of [...row.coef.keys()]) {
             const pivotRow = pivots.get(p);
@@ -61,7 +50,10 @@ function calculateCoordinates(points: Map<string, Point>) {
             if (position.from) {
                 // P - F = (dx, dy)
                 addEquation(
-                    new Map([[point, 1], [position.from, -1]]),
+                    new Map([
+                        [point, 1],
+                        [position.from, -1],
+                    ]),
                     [position.xFrom ?? 0, position.yFrom ?? 0],
                 );
             } else if (position.betweenA && position.betweenB) {
@@ -110,15 +102,15 @@ function parsePoint(line: string, points: Map<string, Point>) {
         const [rest, fromId] = line.split("from ");
         const from = getOrCreatePoint(fromId, points);
         const [dx, dy] = rest.split(" is ")[1].split(",").map(toNumber);
-        point.positions.push({ from, xFrom: dx, yFrom: dy });
-        from.positions.push({ from: point, xFrom: -dx, yFrom: -dy });
+        point.positions.push({from, xFrom: dx, yFrom: dy});
+        from.positions.push({from: point, xFrom: -dx, yFrom: -dy});
     }
     return point;
 }
 
 function getOrCreatePoint(id: string, points: Map<string, Point>): Point {
     if (points.has(id)) return points.get(id)!;
-    const point: Point = { id, positions: [] };
+    const point: Point = {id, positions: []};
     points.set(id, point);
     return point;
 }

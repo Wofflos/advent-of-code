@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
-import { sep } from "node:path";
-import { parseArgs } from "node:util";
+import {readFileSync} from "node:fs";
+import {sep} from "node:path";
+import {parseArgs} from "node:util";
 
 function parseFilename(filename: string) {
     const escapedSep = sep === "\\" ? "\\\\" : "\\" + sep;
@@ -16,8 +16,8 @@ function parseFilename(filename: string) {
         process.exit(0);
     }
 
-    const { day, part, year } = groups;
-    return { day, part, year };
+    const {day, part, year} = groups;
+    return {day, part, year};
 }
 
 export function readFile(filename: string | undefined, test: boolean = false) {
@@ -26,7 +26,7 @@ export function readFile(filename: string | undefined, test: boolean = false) {
         process.exit(0);
     }
 
-    const { day, year } = parseFilename(filename);
+    const {day, year} = parseFilename(filename);
     return readFileSync(
         `.${sep}data${sep}${year}${sep}${day}${sep}input${test ? "-test" : ""}.txt`,
         "utf8",
@@ -43,14 +43,14 @@ export function readLines(filename: string | undefined, test: boolean = false) {
 }
 
 export function validateArgs() {
-    const { values } = parseArgs({
+    const {values} = parseArgs({
         args: process.argv.slice(2),
         options: {
-            day: { type: "string" },
-            year: { type: "string" },
-            part: { type: "string", default: "a" },
-            test: { type: "boolean", default: false },
-            force: { type: "boolean", default: false },
+            day: {type: "string"},
+            year: {type: "string"},
+            part: {type: "string", default: "a"},
+            test: {type: "boolean", default: false},
+            force: {type: "boolean", default: false},
         },
         strict: false,
     });

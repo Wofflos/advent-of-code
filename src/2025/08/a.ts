@@ -1,20 +1,12 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Vector3D = {
-    x: number;
-    y: number;
-    z: number;
-};
+type Vector3D = {x: number; y: number; z: number};
 
 export function solve(isTest: boolean = false) {
     const boxes: Array<Vector3D> = readLines(import.meta.filename, isTest).map((l) => {
         const [x, y, z] = l.split(",").map(toNumber);
-        return {
-            x,
-            y,
-            z,
-        };
+        return {x, y, z};
     });
 
     const distances = [];
@@ -23,14 +15,14 @@ export function solve(isTest: boolean = false) {
         for (let j = i + 1; j < boxes.length; j++) {
             const b = boxes[j];
             let d = distance(a, b);
-            distances.push({ i, j, d });
+            distances.push({i, j, d});
         }
     }
 
     distances.sort((a, b) => a.d - b.d);
 
     const MAX = isTest ? 10 : 1000;
-    const parent = Array.from({ length: boxes.length }, (_, i) => i);
+    const parent = Array.from({length: boxes.length}, (_, i) => i);
 
     function find(a: number): number {
         if (parent[a] !== a) {
@@ -52,7 +44,7 @@ export function solve(isTest: boolean = false) {
     }
 
     for (let k = 0; k < MAX && k < distances.length; k++) {
-        const { i, j } = distances[k];
+        const {i, j} = distances[k];
         union(i, j);
     }
 

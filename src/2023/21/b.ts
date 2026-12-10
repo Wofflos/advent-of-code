@@ -1,5 +1,5 @@
-import { readLines } from "#utils";
-import { mod } from "#utils/math";
+import {readLines} from "#utils";
+import {mod} from "#utils/math";
 
 const steps = 26501365;
 let org: number;

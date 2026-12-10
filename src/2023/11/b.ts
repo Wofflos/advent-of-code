@@ -1,12 +1,6 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-type Galaxy = {
-    id: number;
-    x: number;
-    ox: number;
-    y: number;
-    oy: number;
-};
+type Galaxy = {id: number; x: number; ox: number; y: number; oy: number};
 
 const EXPANSION = 1_000_000;
 const REAL_EXPANSION = EXPANSION - 1;
@@ -25,7 +19,7 @@ export function solve(isTest: boolean = false) {
         for (let col = 0; col < space[0].length; col++) {
             const cell = space[row][col];
             if (cell !== "." && !!cell) {
-                galaxies.push({ id: cell, x: row, y: col, ox: row, oy: col });
+                galaxies.push({id: cell, x: row, y: col, ox: row, oy: col});
             }
         }
     }

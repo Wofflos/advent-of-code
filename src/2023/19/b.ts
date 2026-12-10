@@ -1,23 +1,11 @@
-import { toNumber } from "#utils/math";
-import { readFile } from "#utils";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Part = {
-    x: Range;
-    m: Range;
-    a: Range;
-    s: Range;
-};
+type Part = {x: Range; m: Range; a: Range; s: Range};
 
-type Range = {
-    min: number;
-    max: number;
-};
+type Range = {min: number; max: number};
 
-type WorkFlow = {
-    id: string;
-    conditions: Array<Condition>;
-    result: string;
-};
+type WorkFlow = {id: string; conditions: Array<Condition>; result: string};
 
 type Condition = {
     operator: string | null;
@@ -35,9 +23,9 @@ export function solve(isTest: boolean = false) {
 
     for (const wf of wfs.split("\n")) {
         const [id, conditions] = wf.replace("}", "").split("{");
-        const workFlow: WorkFlow = { id: id, conditions: [], result: "" };
+        const workFlow: WorkFlow = {id: id, conditions: [], result: ""};
         conditions.split(",").forEach((c) => {
-            const condition: Condition = { operator: null, prop: null, value: 0, result: "" };
+            const condition: Condition = {operator: null, prop: null, value: 0, result: ""};
             if (!c.includes(":")) {
                 condition.result = c;
             } else {
@@ -56,10 +44,10 @@ export function solve(isTest: boolean = false) {
     }
 
     const part = {
-        x: { min: 1, max: 4000 },
-        m: { min: 1, max: 4000 },
-        a: { min: 1, max: 4000 },
-        s: { min: 1, max: 4000 },
+        x: {min: 1, max: 4000},
+        m: {min: 1, max: 4000},
+        a: {min: 1, max: 4000},
+        s: {min: 1, max: 4000},
     };
 
     return countPossibilities(part);
@@ -90,15 +78,15 @@ function countPossibilities(part: Part, workFlowName: string = "in") {
 
     for (const condition of workflow.conditions) {
         const prop: Range = part[condition.prop as keyof Part];
-        let cTrue: Range = { min: 0, max: 0 };
-        let cFalse: Range = { min: 0, max: 0 };
+        let cTrue: Range = {min: 0, max: 0};
+        let cFalse: Range = {min: 0, max: 0};
 
         if (condition.operator === "<") {
-            cTrue = { min: prop.min, max: Math.min(prop.max, condition.value - 1) };
-            cFalse = { min: Math.max(prop.min, condition.value), max: prop.max };
+            cTrue = {min: prop.min, max: Math.min(prop.max, condition.value - 1)};
+            cFalse = {min: Math.max(prop.min, condition.value), max: prop.max};
         } else if (condition.operator === ">") {
-            cTrue = { min: Math.max(prop.min, condition.value + 1), max: prop.max };
-            cFalse = { min: prop.min, max: Math.min(prop.max, condition.value) };
+            cTrue = {min: Math.max(prop.min, condition.value + 1), max: prop.max};
+            cFalse = {min: prop.min, max: Math.min(prop.max, condition.value)};
         }
 
         if (cTrue.min <= cTrue.max) {
@@ -122,9 +110,9 @@ function countPossibilities(part: Part, workFlowName: string = "in") {
 
 function copyPart(part: Part) {
     return {
-        x: { min: part.x.min, max: part.x.max },
-        m: { min: part.m.min, max: part.m.max },
-        a: { min: part.a.min, max: part.a.max },
-        s: { min: part.s.min, max: part.s.max },
+        x: {min: part.x.min, max: part.x.max},
+        m: {min: part.m.min, max: part.m.max},
+        a: {min: part.a.min, max: part.a.max},
+        s: {min: part.s.min, max: part.s.max},
     };
 }

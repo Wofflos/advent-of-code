@@ -1,4 +1,4 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 //A-Z 38 (65-90)
 //a-z 96 (97-122)

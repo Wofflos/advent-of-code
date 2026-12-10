@@ -1,13 +1,6 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-const points: { [key: string]: number } = {
-    A: 1,
-    B: 2,
-    C: 3,
-    X: 1,
-    Y: 2,
-    Z: 3,
-};
+const points: {[key: string]: number} = {A: 1, B: 2, C: 3, X: 1, Y: 2, Z: 3};
 
 // X: "lose",
 // Y: "draw",

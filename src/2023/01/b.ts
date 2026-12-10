@@ -1,4 +1,4 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 const regex = new RegExp(/(?=(one|two|three|four|five|six|seven|eight|nine|\d))/g);
 const validNumbers = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];

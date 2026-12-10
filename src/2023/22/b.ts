@@ -1,11 +1,7 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Point = {
-    x: number;
-    y: number;
-    z: number;
-};
+type Point = {x: number; y: number; z: number};
 
 type Brick = {
     id: number;
@@ -81,7 +77,7 @@ export function solve(isTest: boolean = false) {
 
 function getPoint(str: string): Point {
     let [x, y, z] = str.split(",").map(toNumber);
-    return { x, y, z };
+    return {x, y, z};
 }
 
 function overlaps(a: Brick, b: Brick) {

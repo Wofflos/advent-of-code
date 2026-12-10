@@ -1,13 +1,8 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
-type Vector = { x: number; y: number };
+type Vector = {x: number; y: number};
 
-const directions = {
-    "<": [-1, 0],
-    ">": [1, 0],
-    "^": [0, -1],
-    v: [0, 1],
-};
+const directions = {"<": [-1, 0], ">": [1, 0], "^": [0, -1], v: [0, 1]};
 
 export function solve(isTest: boolean = false) {
     let [map, seq] = readFile(import.meta.filename, isTest).split("\n\n");
@@ -26,7 +21,7 @@ export function solve(isTest: boolean = false) {
     for (let y = 0; y < grid.length; y++) {
         const x = grid[y].indexOf("@");
         if (x !== -1) {
-            start = { x, y };
+            start = {x, y};
             break;
         }
     }
@@ -37,10 +32,10 @@ export function solve(isTest: boolean = false) {
         .split("\n")
         .flatMap((s) => s.split(""));
 
-    const pos = { ...start };
+    const pos = {...start};
     for (const mv of sequence) {
         const [x, y] = directions[mv as keyof typeof directions];
-        const emptyPos = canMoveDirection(pos, { x, y });
+        const emptyPos = canMoveDirection(pos, {x, y});
         if (!emptyPos) {
             continue;
         }
@@ -54,13 +49,10 @@ export function solve(isTest: boolean = false) {
         grid[pos.y][pos.x] = "@";
     }
 
-    type Box = {
-        left: Vector;
-        right: Vector;
-    };
+    type Box = {left: Vector; right: Vector};
 
     function canMoveDirection(pos: Vector, dir: Vector): Vector | null {
-        const newPos = { ...pos };
+        const newPos = {...pos};
         const boxes: Box[] = [];
         while (true) {
             newPos.x += dir.x;
@@ -77,14 +69,14 @@ export function solve(isTest: boolean = false) {
             if (cell === "[" || cell === "]") {
                 if (cell === "[") {
                     const box: Box = {
-                        left: { x: newPos.x, y: newPos.y },
-                        right: { x: newPos.x + 1, y: newPos.y },
+                        left: {x: newPos.x, y: newPos.y},
+                        right: {x: newPos.x + 1, y: newPos.y},
                     };
                     boxes.push(box);
                 } else {
                     const box: Box = {
-                        left: { x: newPos.x - 1, y: newPos.y },
-                        right: { x: newPos.x, y: newPos.y },
+                        left: {x: newPos.x - 1, y: newPos.y},
+                        right: {x: newPos.x, y: newPos.y},
                     };
                     boxes.push(box);
                 }

@@ -1,13 +1,9 @@
-import { readFile } from "#utils";
-import { toNumber } from "#utils/math";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
 interface SolutionResult {
     totalPresses: number;
-    details: {
-        machine: number;
-        target: number[];
-        presses: number;
-    }[];
+    details: {machine: number; target: number[]; presses: number}[];
 }
 
 export function solve(isTest: boolean = false) {
@@ -45,11 +41,7 @@ function parseMachineFromLine(line: string): Machine {
             ?.split(",")
             .map((item) => parseInt(item, 10)) ?? [];
 
-    return {
-        indicatorLights,
-        buttonWiring,
-        joltageRequirements,
-    };
+    return {indicatorLights, buttonWiring, joltageRequirements};
 }
 
 function findMinimumButtonPresses(machine: Machine): number {

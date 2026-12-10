@@ -1,4 +1,4 @@
-import { isNotValid, memoize, readLines } from "#utils";
+import {isNotValid, memoize, readLines} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const grid = readLines(import.meta.filename, isTest).map((l) => l.split(""));

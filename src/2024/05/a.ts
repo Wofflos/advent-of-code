@@ -1,5 +1,5 @@
-import { readFile } from "#utils";
-import { toNumber } from "#utils/math";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const [part1, part2] = readFile(import.meta.filename, isTest)

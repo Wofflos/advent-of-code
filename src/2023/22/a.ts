@@ -1,18 +1,9 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Point = {
-    x: number;
-    y: number;
-    z: number;
-};
+type Point = {x: number; y: number; z: number};
 
-type Brick = {
-    start: Point;
-    end: Point;
-    supports: Brick[];
-    supported: Brick[];
-};
+type Brick = {start: Point; end: Point; supports: Brick[]; supported: Brick[]};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -21,7 +12,7 @@ export function solve(isTest: boolean = false) {
 
     for (const line of lines) {
         let [start, end] = line.split("~");
-        const brick = { start: getPoint(start), end: getPoint(end), supports: [], supported: [] };
+        const brick = {start: getPoint(start), end: getPoint(end), supports: [], supported: []};
         bricks.push(brick);
     }
 
@@ -53,7 +44,7 @@ export function solve(isTest: boolean = false) {
 
 function getPoint(str: string): Point {
     let [x, y, z] = str.split(",").map(toNumber);
-    return { x, y, z };
+    return {x, y, z};
 }
 
 function overlaps(a: Brick, b: Brick) {

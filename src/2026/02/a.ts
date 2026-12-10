@@ -1,4 +1,4 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const program = readLines(import.meta.filename, isTest)[0].split("");

@@ -1,15 +1,8 @@
-import { readFile } from "#utils";
-import { toNumber } from "#utils/math";
-type Region = {
-    x: number;
-    y: number;
-    shapes: number[];
-};
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
+type Region = {x: number; y: number; shapes: number[]};
 
-type Shape = {
-    pieces: number;
-    shape: Array<string[]>;
-};
+type Shape = {pieces: number; shape: Array<string[]>};
 
 export function solve(isTest: boolean = false) {
     const file = readFile(import.meta.filename, isTest).split("\n\n");
@@ -20,19 +13,12 @@ export function solve(isTest: boolean = false) {
         .map((line) => {
             const [area, shapes] = line.trim().split(": ");
             const [x, y] = area.split("x").map((a) => toNumber(a));
-            return {
-                x,
-                y,
-                shapes: shapes.split(" ").map((s) => toNumber(s)),
-            } as Region;
+            return {x, y, shapes: shapes.split(" ").map((s) => toNumber(s))} as Region;
         });
 
     const shapes = [];
     for (const shapeStr of file) {
-        let shape = {
-            pieces: 0,
-            shape: [] as string[][],
-        };
+        let shape = {pieces: 0, shape: [] as string[][]};
         shapeStr
             .split("\n")
             .filter((_, i) => i > 0)

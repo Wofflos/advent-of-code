@@ -1,9 +1,6 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
-type Seed = {
-    seedStart: number;
-    seedRange: number;
-};
+type Seed = {seedStart: number; seedRange: number};
 
 export function solve(isTest: boolean = false) {
     const input = readFile(import.meta.filename, isTest);
@@ -11,7 +8,7 @@ export function solve(isTest: boolean = false) {
     const seeds = seedsLine.split(": ")[1].split(" ").map(toNumber);
     const realSeeds: Seed[] = [];
     for (let i = 0; i < seeds.length; i = i + 2) {
-        realSeeds.push({ seedStart: seeds[i], seedRange: seeds[i + 1] });
+        realSeeds.push({seedStart: seeds[i], seedRange: seeds[i + 1]});
     }
     console.log(realSeeds);
 
@@ -42,7 +39,7 @@ function processSeed(seedList: Seed[], seed: Seed, lines: number[][]) {
                 let diff = seed.seedStart + seed.seedRange - 1 - (source + range - 1);
                 seed.seedRange = seed.seedRange - diff;
 
-                seedList.push({ seedStart: seed.seedStart + seed.seedRange, seedRange: diff });
+                seedList.push({seedStart: seed.seedStart + seed.seedRange, seedRange: diff});
                 processSeed(seedList, seedList[seedList.length - 1], lines);
             }
             seed.seedStart = destination + (seed.seedStart - source);

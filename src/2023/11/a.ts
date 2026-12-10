@@ -1,14 +1,10 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-type Galaxy = {
-    id: number;
-    x: number;
-    y: number;
-};
+type Galaxy = {id: number; x: number; y: number};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
-    let galaxies: { [key: string]: Galaxy } = {};
+    let galaxies: {[key: string]: Galaxy} = {};
     let galaxiesCount = 0;
     const space = lines.map((line) => {
         return line.split("").map((x) => {
@@ -36,7 +32,7 @@ export function solve(isTest: boolean = false) {
         for (let col = 0; col < space[0].length; col++) {
             const cell = space[row][col];
             if (cell !== "." && !!cell) {
-                galaxies[cell] = { id: cell, x: row, y: col };
+                galaxies[cell] = {id: cell, x: row, y: col};
             }
         }
     }

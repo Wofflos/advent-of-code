@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { validateArgs } from "#utils";
+import {existsSync, mkdirSync, writeFileSync} from "node:fs";
+
+import {validateArgs} from "#utils";
 
 const template = `import { readLines } from "#utils";
 
@@ -9,7 +10,7 @@ export function solve(isTest: boolean = false) {
 }`;
 
 function setup() {
-    const { year, leftPaddedDay, force } = validateArgs();
+    const {year, leftPaddedDay, force} = validateArgs();
 
     console.log(`🎄Creating files for ${leftPaddedDay}-${year} 🎄`);
 
@@ -17,12 +18,12 @@ function setup() {
     const srcPath = `./src/${year}/${leftPaddedDay}`;
     const parts = ["a", "b"];
 
-    mkdirSync(dataPath, { recursive: true });
+    mkdirSync(dataPath, {recursive: true});
     createFile(`${dataPath}/input-test.txt`);
     createFile(`${dataPath}/input.txt`);
 
     parts.forEach((part) => {
-        mkdirSync(srcPath, { recursive: true });
+        mkdirSync(srcPath, {recursive: true});
         createFile(`${srcPath}/${part}.ts`, template, force);
     });
 

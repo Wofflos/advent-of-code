@@ -1,10 +1,6 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
-type Machine = {
-    target: number;
-    buttons: number[];
-    joltage: number[];
-};
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
+type Machine = {target: number; buttons: number[]; joltage: number[]};
 
 export function solve(isTest: boolean = false) {
     const machines = readLines(import.meta.filename, isTest).map((l) => {
@@ -44,11 +40,7 @@ export function solve(isTest: boolean = false) {
             return parseInt(num.reverse().join(""), 2);
         });
 
-        return {
-            target: parseInt(target || "0", 2),
-            joltage,
-            buttons,
-        };
+        return {target: parseInt(target || "0", 2), joltage, buttons};
     });
 
     // console.log(machines.map((m) => m.buttons.map((b) => b.toString(2)).join(",")));
@@ -80,8 +72,8 @@ export function solve(isTest: boolean = false) {
 function minXorCombination(
     target: number,
     buttons: number[],
-): { count: number; indices: number[] } | null {
-    if (target === 0) return { count: 0, indices: [] };
+): {count: number; indices: number[]} | null {
+    if (target === 0) return {count: 0, indices: []};
 
     const n = buttons.length;
 
@@ -99,7 +91,7 @@ function findCombinationOfSize(
     target: number,
     buttons: number[],
     size: number,
-): { count: number; indices: number[] } | null {
+): {count: number; indices: number[]} | null {
     const n = buttons.length;
 
     function backtrack(start: number, current: number, indices: number[]): number[] | null {
@@ -116,5 +108,5 @@ function findCombinationOfSize(
     }
 
     const indices = backtrack(0, 0, []);
-    return indices ? { count: indices.length, indices } : null;
+    return indices ? {count: indices.length, indices} : null;
 }

@@ -1,12 +1,9 @@
-import { toNumber } from "#utils/math";
-import { readLines } from "#utils";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type SpringGroup = {
-    springs: string[];
-    damagedGroups: number[];
-};
+type SpringGroup = {springs: string[]; damagedGroups: number[]};
 
-const definedConfigs: { [key: string]: number } = {};
+const definedConfigs: {[key: string]: number} = {};
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);

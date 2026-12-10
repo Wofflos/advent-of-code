@@ -1,5 +1,5 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest).map((line) => line.trim().split(/\s+/));

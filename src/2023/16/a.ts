@@ -1,21 +1,15 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-type Point = {
-    x: number;
-    y: number;
-};
+type Point = {x: number; y: number};
 
-type Movement = {
-    position: Point;
-    direction: Point;
-};
+type Movement = {position: Point; direction: Point};
 
 export function solve(isTest: boolean = false) {
     const layout = readLines(import.meta.filename, isTest).map((l) => l.trim().split(""));
 
     const energizedTiles = new Set<string>();
     const movements = new Set<string>();
-    let moves: Movement[] = [{ position: { x: 0, y: 0 }, direction: { x: 0, y: 1 } }];
+    let moves: Movement[] = [{position: {x: 0, y: 0}, direction: {x: 0, y: 1}}];
     let cantMovs = 1;
 
     while (cantMovs > 0) {
@@ -31,10 +25,7 @@ export function solve(isTest: boolean = false) {
 }
 
 function moveBeam(layout: string[][], position: Point, direction: Point, movements: Set<string>) {
-    const newPosition: Point = {
-        x: position.x + direction.x,
-        y: position.y + direction.y,
-    };
+    const newPosition: Point = {x: position.x + direction.x, y: position.y + direction.y};
 
     if (
         newPosition.x < 0 ||
@@ -55,57 +46,57 @@ function moveBeam(layout: string[][], position: Point, direction: Point, movemen
 
     switch (newTile) {
         case ".":
-            return [{ position: newPosition, direction }];
+            return [{position: newPosition, direction}];
         case "|":
             if (direction.x === 0) {
                 // If we're moving horizontally, branch out vertically
                 return [
-                    { position: newPosition, direction: { x: -1, y: 0 } },
-                    { position: newPosition, direction: { x: 1, y: 0 } },
+                    {position: newPosition, direction: {x: -1, y: 0}},
+                    {position: newPosition, direction: {x: 1, y: 0}},
                 ];
             } else {
                 // If we're moving vertically, keep going
-                return [{ position: newPosition, direction }];
+                return [{position: newPosition, direction}];
             }
         case "-":
             if (direction.y === 0) {
                 // If we're moving vertically, branch out horizontally
                 return [
-                    { position: newPosition, direction: { x: 0, y: -1 } },
-                    { position: newPosition, direction: { x: 0, y: 1 } },
+                    {position: newPosition, direction: {x: 0, y: -1}},
+                    {position: newPosition, direction: {x: 0, y: 1}},
                 ];
             } else {
                 // If we're moving horizontally, keep going
-                return [{ position: newPosition, direction }];
+                return [{position: newPosition, direction}];
             }
         case "/":
             if (direction.x === -1) {
                 //If we're moving up, go right
-                return [{ position: newPosition, direction: { x: 0, y: 1 } }];
+                return [{position: newPosition, direction: {x: 0, y: 1}}];
             } else if (direction.x === 1) {
                 //If we're moving down, go left
-                return [{ position: newPosition, direction: { x: 0, y: -1 } }];
+                return [{position: newPosition, direction: {x: 0, y: -1}}];
             } else if (direction.y === -1) {
                 //If we're moving left, go down
-                return [{ position: newPosition, direction: { x: 1, y: 0 } }];
+                return [{position: newPosition, direction: {x: 1, y: 0}}];
             } else if (direction.y === 1) {
                 //If we're moving right, go up
-                return [{ position: newPosition, direction: { x: -1, y: 0 } }];
+                return [{position: newPosition, direction: {x: -1, y: 0}}];
             }
             break;
         case "\\":
             if (direction.x === -1) {
                 //If we're moving up, go left
-                return [{ position: newPosition, direction: { x: 0, y: -1 } }];
+                return [{position: newPosition, direction: {x: 0, y: -1}}];
             } else if (direction.x === 1) {
                 //If we're moving down, go right
-                return [{ position: newPosition, direction: { x: 0, y: 1 } }];
+                return [{position: newPosition, direction: {x: 0, y: 1}}];
             } else if (direction.y === -1) {
                 //If we're moving left, go up
-                return [{ position: newPosition, direction: { x: -1, y: 0 } }];
+                return [{position: newPosition, direction: {x: -1, y: 0}}];
             } else if (direction.y === 1) {
                 //If we're moving right, go down
-                return [{ position: newPosition, direction: { x: 1, y: 0 } }];
+                return [{position: newPosition, direction: {x: 1, y: 0}}];
             }
     }
 

@@ -1,7 +1,7 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
 export function solve(isTest: boolean = false) {
-    const line = readFile(import.meta.filename, isTest).replaceAll('\n', '');
+    const line = readFile(import.meta.filename, isTest).replaceAll("\n", "");
     return instructionSize(line);
 }
 
@@ -26,15 +26,14 @@ function isPattern(ptn: string[], letters: string[]) {
         let letter = letters[index];
         let patternIndex = (index + pattern.length) % pattern.length;
         let patternLetter = pattern[patternIndex];
-        if (letter === '?') {
+        if (letter === "?") {
             continue;
         }
 
-        if (patternLetter === '?') {
+        if (patternLetter === "?") {
             pattern[patternIndex] = letter;
             continue;
         }
-
 
         if (letter !== patternLetter) {
             return false;

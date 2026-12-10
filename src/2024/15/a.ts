@@ -1,13 +1,8 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
-type Vector = { x: number; y: number };
+type Vector = {x: number; y: number};
 
-const directions = {
-    "<": [-1, 0],
-    ">": [1, 0],
-    "^": [0, -1],
-    v: [0, 1],
-};
+const directions = {"<": [-1, 0], ">": [1, 0], "^": [0, -1], v: [0, 1]};
 
 export function solve(isTest: boolean = false) {
     const [map, seq] = readFile(import.meta.filename, isTest).split("\n\n");
@@ -20,7 +15,7 @@ export function solve(isTest: boolean = false) {
     for (let y = 0; y < grid.length; y++) {
         const x = grid[y].indexOf("@");
         if (x !== -1) {
-            start = { x, y };
+            start = {x, y};
             break;
         }
     }
@@ -31,10 +26,10 @@ export function solve(isTest: boolean = false) {
         .split("\n")
         .flatMap((s) => s.split(""));
 
-    const pos = { ...start };
+    const pos = {...start};
     for (const mv of sequence) {
         const [x, y] = directions[mv as keyof typeof directions];
-        const emptyPos = canMoveDirection(pos, { x, y });
+        const emptyPos = canMoveDirection(pos, {x, y});
         if (!emptyPos) {
             continue;
         }
@@ -49,7 +44,7 @@ export function solve(isTest: boolean = false) {
     }
 
     function canMoveDirection(pos: Vector, dir: Vector): Vector | null {
-        const newPos = { ...pos };
+        const newPos = {...pos};
         while (true) {
             newPos.x += dir.x;
             newPos.y += dir.y;

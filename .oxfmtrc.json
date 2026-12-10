@@ -2,5 +2,11 @@
     "$schema": "./node_modules/oxfmt/configuration_schema.json",
     "ignorePatterns": [],
     "tabWidth": 4,
-    "insertFinalNewline": false
+    "insertFinalNewline": false,
+    "bracketSameLine": true,
+    "objectWrap": "collapse",
+    "bracketSpacing": false,
+    "htmlWhitespaceSensitivity": "strict",
+    "printWidth": 100,
+    "sortImports": true
 }

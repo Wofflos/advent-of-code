@@ -1,14 +1,9 @@
-import { readLines } from "#utils";
-import { toNumber } from "#utils/math";
+import {readLines} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Lens = {
-    label: string;
-    focalLength: number;
-};
+type Lens = {label: string; focalLength: number};
 
-type Box = {
-    lenses: Lens[];
-};
+type Box = {lenses: Lens[]};
 
 export function solve(isTest: boolean = false) {
     const sequences = readLines(import.meta.filename, isTest)[0].split(",");
@@ -18,11 +13,11 @@ export function solve(isTest: boolean = false) {
     for (const sequence of sequences) {
         const match = sequence.match(/(?<label>[a-zA-Z]+)(?<separator>[-=])(?<value>\d+)?/)?.groups;
         if (!match) continue;
-        const { label, separator, value } = match;
+        const {label, separator, value} = match;
         const lens: number = toNumber(value);
         const hashValue = hash(label);
 
-        const box = boxes[hashValue] ?? (boxes[hashValue] = { lenses: [] });
+        const box = boxes[hashValue] ?? (boxes[hashValue] = {lenses: []});
 
         let index = box.lenses.findIndex((l) => l.label === label);
         if (separator === "-") {
@@ -33,7 +28,7 @@ export function solve(isTest: boolean = false) {
             if (index != -1) {
                 box.lenses[index].focalLength = lens;
             } else {
-                box.lenses.push({ label, focalLength: lens });
+                box.lenses.push({label, focalLength: lens});
             }
         }
     }

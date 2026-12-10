@@ -1,17 +1,9 @@
-import { toNumber } from "#utils/math";
-import { readFile } from "#utils";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
-type Part = {
-    x: number;
-    m: number;
-    a: number;
-    s: number;
-};
+type Part = {x: number; m: number; a: number; s: number};
 
-type WorkFlow = {
-    id: string;
-    conditions: Array<Condition>;
-};
+type WorkFlow = {id: string; conditions: Array<Condition>};
 
 type Condition = {
     operator: string | null;
@@ -32,7 +24,7 @@ export function solve(isTest: boolean = false) {
         .replaceAll("}", "")
         .split("\n")
         .forEach((p) => {
-            const rating: Part = { x: 0, m: 0, a: 0, s: 0 };
+            const rating: Part = {x: 0, m: 0, a: 0, s: 0};
             p.split(",").forEach((ratings) => {
                 const aux = ratings.split("=");
                 rating[aux[0] as "x" | "m" | "a" | "s"] = toNumber(aux[1]);
@@ -43,9 +35,9 @@ export function solve(isTest: boolean = false) {
 
     for (const wf of wfs.split("\n")) {
         const [id, conditions] = wf.replace("}", "").split("{");
-        const workFlow: WorkFlow = { id: id, conditions: [] };
+        const workFlow: WorkFlow = {id: id, conditions: []};
         conditions.split(",").forEach((c) => {
-            const condition: Condition = { operator: null, prop: null, value: 0, result: "" };
+            const condition: Condition = {operator: null, prop: null, value: 0, result: ""};
             if (!c.includes(":")) {
                 condition.result = c;
             } else {

@@ -1,4 +1,4 @@
-import { readFile } from "#utils";
+import {readFile} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const input = readFile(import.meta.filename, isTest);

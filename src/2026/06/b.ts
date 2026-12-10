@@ -1,23 +1,16 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-
-type Node = {
-    id: string;
-    links: Set<Node>;
-    x?: number;
-    y?: number;
-}
-
+type Node = {id: string; links: Set<Node>; x?: number; y?: number};
 
 export function solve(isTest: boolean = false) {
     const nodes = new Map<string, Node>();
     for (const line of readLines(import.meta.filename, isTest)) {
         const [id, links] = line.split("-");
-        const node = nodes.get(id) ?? { id, links: new Set() };
+        const node = nodes.get(id) ?? {id, links: new Set()};
         nodes.set(id, node);
 
         for (const linkId of links.split(",")) {
-            const linkNode = nodes.get(linkId) ?? { id: linkId, links: new Set() };
+            const linkNode = nodes.get(linkId) ?? {id: linkId, links: new Set()};
             nodes.set(linkId, linkNode);
             node.links.add(linkNode);
             linkNode.links.add(node);
@@ -28,11 +21,11 @@ export function solve(isTest: boolean = false) {
     const at = (id: string) => nodes.get(id)!;
 
     const [light1, light2, light3, target] = ["1", "2", "3", "2026"].map(at);
-    const real1 = { x: 47, y: 30 };
-    const real2 = { x: 29, y: 59 };
-    const real3 = { x: 56, y: 35 };
+    const real1 = {x: 47, y: 30};
+    const real2 = {x: 29, y: 59};
+    const real3 = {x: 56, y: 35};
 
-    const offset = (n: Node) => ({ x: n.x! - light1.x!, y: n.y! - light1.y! });
+    const offset = (n: Node) => ({x: n.x! - light1.x!, y: n.y! - light1.y!});
     const offset2 = offset(light2);
     const offset3 = offset(light3);
     const offsetT = offset(target);
@@ -40,9 +33,9 @@ export function solve(isTest: boolean = false) {
     for (const swap of [false, true]) {
         for (const signX of [1, -1]) {
             for (const signY of [1, -1]) {
-                const place = (o: { x: number; y: number }) => {
+                const place = (o: {x: number; y: number}) => {
                     const [a, b] = swap ? [o.y, o.x] : [o.x, o.y];
-                    return { x: real1.x + signX * a, y: real1.y + signY * b };
+                    return {x: real1.x + signX * a, y: real1.y + signY * b};
                 };
 
                 const p2 = place(offset2);
@@ -57,7 +50,7 @@ export function solve(isTest: boolean = false) {
 }
 
 function gridCoordinates(nodes: Map<string, Node>) {
-    const corners = Array.from(nodes.values()).filter(n => n.links.size === 2);
+    const corners = Array.from(nodes.values()).filter((n) => n.links.size === 2);
     const [A, ...rest] = corners;
     const dA = distancesFrom(A);
 

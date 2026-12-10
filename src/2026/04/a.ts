@@ -1,4 +1,4 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -26,11 +26,11 @@ function isPattern(ptn: string[], letters: string[]) {
         let letter = letters[index];
         let patternIndex = (index + pattern.length) % pattern.length;
         let patternLetter = pattern[patternIndex];
-        if (letter === '?') {
+        if (letter === "?") {
             continue;
         }
 
-        if (patternLetter === '?') {
+        if (patternLetter === "?") {
             pattern[patternIndex] = letter;
             continue;
         }

@@ -1,4 +1,4 @@
-import { memoize, readLines } from "#utils";
+import {memoize, readLines} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);

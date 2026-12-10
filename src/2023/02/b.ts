@@ -1,4 +1,4 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 export function solve(isTest: boolean = false) {
     const lines = readLines(import.meta.filename, isTest);
@@ -7,7 +7,7 @@ export function solve(isTest: boolean = false) {
 
     lines.forEach((line) => {
         let l = line.split(":");
-        const gameValues: { [key: string]: number } = {};
+        const gameValues: {[key: string]: number} = {};
 
         const _colors = l[1]
             .split(";")

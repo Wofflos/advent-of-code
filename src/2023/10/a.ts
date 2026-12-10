@@ -1,7 +1,7 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
 //TODO refactor?????
-const pipes: { [key: string]: Array<Array<number>> } = {
+const pipes: {[key: string]: Array<Array<number>>} = {
     "|": [
         [-1, 0],
         [1, 0],

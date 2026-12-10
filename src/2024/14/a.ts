@@ -1,12 +1,8 @@
-import { readLines } from "#utils";
+import {readLines} from "#utils";
 
-type Vector2D = { x: number; y: number };
+type Vector2D = {x: number; y: number};
 
-type Robot = {
-    initialPosition: Vector2D;
-    position: Vector2D;
-    velocity: Vector2D;
-};
+type Robot = {initialPosition: Vector2D; position: Vector2D; velocity: Vector2D};
 
 const WIDTH = 101;
 const HEIGHT = 103;
@@ -21,11 +17,7 @@ export function solve(isTest: boolean = false) {
 
         const initialPosition = parseVector2D(pos.split("=")[1]);
         const velocity = parseVector2D(vel.split("=")[1]);
-        robots.push({
-            initialPosition,
-            position: { ...initialPosition },
-            velocity,
-        });
+        robots.push({initialPosition, position: {...initialPosition}, velocity});
     }
     const middleWidth = Math.floor(WIDTH / 2);
     const middleHeight = Math.floor(HEIGHT / 2);
@@ -63,5 +55,5 @@ export function solve(isTest: boolean = false) {
  */
 function parseVector2D(input: string): Vector2D {
     const [x, y] = input.split(",").map(Number);
-    return { x, y };
+    return {x, y};
 }

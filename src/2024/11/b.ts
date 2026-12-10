@@ -1,5 +1,5 @@
-import { readFile } from "#utils";
-import { toNumber } from "#utils/math";
+import {readFile} from "#utils";
+import {toNumber} from "#utils/math";
 
 const cache = new Map<string, number>();
 export function solve(isTest: boolean = false) {
